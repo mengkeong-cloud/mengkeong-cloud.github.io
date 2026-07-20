@@ -1,0 +1,177 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+list-style: none;
+}
+body {
+font-family: sans-serif;
+}
+.apple, .orange, .green, .blue, .yellow {
+min-height: 100vh;
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.apple {
+background-color: rgb(255, 196, 196);
+}
+.orange {
+background-color: rgb(238, 211, 162);
+}
+.blue {
+background-color: rgb(173, 188, 255);
+}
+.green {
+background-color: rgb(170, 255, 170);
+}
+.yellow {
+background-color: rgb(255, 255, 165);
+}
+
+/* NAV */
+nav.navigation{
+position:fixed;
+width: 100%;
+height:50px;
+background-color:#5f5151;
+z-index:100;
+}
+.nav-logo{
+float:left;
+height:50px;
+line-height:50px;
+padding:0 20px;
+background-color:#1cd3da;
+color:#ffffff;
+font-weight:700;
+/*	text-transform:uppercase;*/
+}
+ul.nav-menu, ul.nav-menu li, ul.nav-menu li a{
+float:left;
+}
+ul.nav-menu{
+padding-left:10px;
+}
+ul.nav-menu li a{
+height:50px;
+line-height:50px;
+padding:0 10px;
+color:#ffffff;
+text-decoration:none;
+transition-duration: 0.3s;
+}
+ul.nav-menu li a:hover{
+color:#6decb9;
+}
+.nav-toggle{
+display:none;
+position:absolute;
+top:0;
+right:0;
+width:50px;
+height:50px;
+background-color:#11999e;
+cursor:pointer;
+}
+span.icon-bar{
+position:absolute;
+right:12px;
+display:block;
+width:26px;
+height:2px;
+background-color:#ffffff;
+-webkit-transition-duration: 0.3s;
+transition-duration: 0.3s;
+}
+.icon-bar:nth-child(1){
+ top:17px;
+}
+.icon-bar:nth-child(2){
+top:24px;
+}
+.icon-bar:nth-child(3){
+top:31px;
+}
+.nav-overlay{
+position:absolute;
+top:0;
+right:0;
+bottom:0;
+left:0;
+background-color:rgba(0,0,0,0.5);
+z-index:1;
+opacity:0;
+visibility:hidden;
+-webkit-transition-duration: 0.3s;
+transition-duration: 0.3s;
+}
+.nav-overlay.active{
+opacity:1;
+visibility:visible;
+}
+
+/* ICON BARS ANIMATION */
+
+.nav-toggle.active .icon-bar:nth-child(1){
+top:24px;
+-webkit-transform: rotate(45deg);
+transform: rotate(45deg);
+}
+.nav-toggle.active .icon-bar:nth-child(2){
+width:0;
+}
+.nav-toggle.active .icon-bar:nth-child(3){
+top:24px;
+-webkit-transform: rotate(-45deg);
+transform: rotate(-45deg);
+}
+
+/*design for mobile*/
+@media screen and (max-width:480px){
+body {
+background-color: deepskyblue;
+}
+ul.nav-menu{
+position:absolute;
+top:50px;
+width:100%;
+height:0;
+padding:0;
+overflow:hidden;
+}
+ul.nav-menu.active{
+height:auto;
+}
+ul.nav-menu li{
+width:100%;
+}
+ul.nav-menu li a{
+width:100%;
+padding:0;
+text-align:center;
+background-color:#8f7f22;
+}
+ul.nav-menu li a:hover{
+background-color:#1c1c1c;
+}
+.nav-toggle{
+display:block;
+}
+img {
+height: 100%;
+width: 100%;
+object-fit: cover;
+}
+}
+/*design for desktop*/
+@media screen and (min-width:481px){
+body {
+background-color: greenyellow;
+}
+.nav-overlay.active{
+visibility:hidden;
+opacity:0;
+}
+}
